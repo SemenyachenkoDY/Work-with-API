@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoBento | Умный Крипто-Хаб</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <nav class="sidebar">
+            <div class="nav-logo">
+                <i data-lucide="layers" class="logo-icon"></i>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" id="btn-social" onclick="switchPage('social')" title="Социальный хаб">
+                    <i data-lucide="message-square"></i>
+                </button>
+                <button class="nav-btn" id="btn-market" onclick="switchPage('market')" title="Обзор рынка">
+                    <i data-lucide="bar-chart-3"></i>
+                </button>
+            </div>
+        </nav>
+
+        <main class="content">
+            <header class="top-header">
+                <div class="header-info">
+                    <h1 id="page-title">Социальный Хаб</h1>
+                    <p id="page-subtitle">Обсуждения криптовалют из Disqus</p>
+                </div>
+                <div class="header-actions">
+                    <div class="market-status">
+                        <span id="update-timer">Обновление 20с</span>
+                        <div class="status-dot"></div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="social-page" class="bento-grid">
+                <!-- Social Bento Tiles -->
+                <div class="loader">Синхронизация обсуждений...</div>
+            </div>
+
+            <div id="comments-section" class="bento-card span-4 row-3" style="min-height: 500px; margin-top: 1.5rem;">
+                <div class="thread-tag">Живое обсуждение</div>
+                <div id="disqus_thread"></div>
+            </div>
+
+            <div id="market-page" class="bento-grid hidden">
+                <div id="fng-card" class="bento-card span-4" style="padding: 1.5rem; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #f8fafc, #f1f5f9);">
+                    <div style="display:flex; align-items:center; gap:1.5rem">
+                        <div class="fng-circle">
+                            <span id="fng-value" style="font-size: 2rem; font-weight: 800; font-family: var(--font-heading);">--</span>
+                        </div>
+                        <div>
+                            <h3 style="margin:0; font-family:var(--font-heading)">Fear & Greed Index</h3>
+                            <p id="fng-label" style="margin:0.2rem 0 0; color:var(--text-muted); font-weight:600">Загрузка...</p>
+                        </div>
+                    </div>
+                    <div id="fng-bar-container" style="flex:1; max-width:300px; height:8px; background:#e2e8f0; border-radius:4px; position:relative; margin-left:2rem">
+                        <div id="fng-progress" style="height:100%; border-radius:4px; transition: width 1s ease-in-out; background:var(--accent-primary)"></div>
+                    </div>
+                </div>
+                <!-- Market Bento Tiles will be injected here -->
+                <div class="loader">Загрузка рыночных данных...</div>
+            </div>
+
+            <footer class="bento-footer">
+                <p>Digital Bento &bull; Powered by CoinGecko & Disqus</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeModalFunc()"></div>
+        <div class="modal-content bento-card">
+            <button class="close-btn" onclick="closeModalFunc()">
+                <i data-lucide="x"></i>
+            </button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
